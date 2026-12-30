@@ -25,6 +25,19 @@
         "fr": "Email",
         "en": "Email"
       }
+    },
+    {
+      "id": "facebook",
+      "href": "https://www.facebook.com/profile.php?id=61572973677739",
+      "icon": "fa-brands fa-facebook",
+      "display": {
+        "fr": "Facebook",
+        "en": "Facebook"
+      },
+      "label": {
+        "fr": "Facebook",
+        "en": "Facebook"
+      }
     }
   ]
 }

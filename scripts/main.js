@@ -1,5 +1,8 @@
 import { setupThemeToggle } from "./features/theme-toggle.js";
-import { setupFooterOptions } from "./features/footer-options.js";
+import {
+  setupFooterOptions,
+  setupSocialsHoverModal,
+} from "./features/footer-options.js";
 import { setupLanguageToggle } from "./features/i18n.js";
 import {
   setupAutoHideNavigation,
@@ -33,6 +36,7 @@ function setupUiFeatures() {
     setupLanguageCarousel,
     setupToolsCarousel,
     setupScrollBackButton,
+    setupSocialsHoverModal,
   ];
 
   for (const setupFunction of setupFunctions) {

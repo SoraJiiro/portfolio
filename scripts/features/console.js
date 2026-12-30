@@ -11,6 +11,7 @@ const historyContainer = document.querySelector(".history");
 const commandRow = document.querySelector(".cmd-row");
 const commandPrompt = document.querySelector(".cmd-prompt");
 const commandTyped = document.querySelector(".cmd-typed");
+const commandCaret = document.querySelector(".cmd-caret");
 const consoleRoot = document.querySelector(".console");
 const consoleHeader = document.querySelector(".c-header");
 const headerActionButtons = Array.from(
@@ -81,6 +82,7 @@ if (
   !commandRow ||
   !commandPrompt ||
   !commandTyped ||
+  !commandCaret ||
   !consoleRoot ||
   !consoleHeader
 ) {
@@ -286,7 +288,16 @@ function appendOutputLine(text, variant = "output", options = {}) {
 }
 
 function syncTypedPreview() {
-  commandTyped.textContent = commandInput.value;
+  const { value, selectionStart } = commandInput;
+  const position = selectionStart ?? value.length;
+  commandCaret.textContent = value[position] ?? "";
+  commandTyped.replaceChildren(
+    value.slice(0, position),
+    commandCaret,
+    value.slice(position + 1),
+  );
+  // aligne le texte de l'input caché sur l'aperçu pour que le clic place bien le curseur
+  commandInput.style.paddingLeft = `${commandTyped.offsetLeft}px`;
 }
 
 function getCommandTimestamp() {
@@ -963,6 +974,10 @@ commandInput.addEventListener("input", () => {
   }
   syncTypedPreview();
 });
+
+for (const eventName of ["selectionchange", "keyup", "click"]) {
+  commandInput.addEventListener(eventName, syncTypedPreview);
+}
 
 commandInput.addEventListener("keydown", async (event) => {
   if (event.key === "ArrowUp") {

@@ -68,7 +68,7 @@
   "console.tab.quit": "quitter",
   "console.tab.resize": "plein écran/fenêtre",
   "console.tab.tab": "masquer",
-  "console.credits": "Ubuntu 24.04 LTS x86_64\nDernière connexion: aujourd'hui sur pts/0\n[OK] Console interactive initialisée.\n\nTapez 'help' pour afficher les commandes.",
+  "console.credits": "SoraOS 1.35 LTS x86_64\nDernière connexion: aujourd'hui sur pts/0\n[OK] Console interactive initialisée.\n\nTapez 'help' pour afficher les commandes.",
   "console.help.desc": "Affiche les commandes disponibles.",
   "console.info.desc": "Affiche l'aide d'une commande. Utilisation: info [commande]",
   "console.clear.desc": "Nettoie la sortie. Option: -h pour supprimer aussi l'historique local.",

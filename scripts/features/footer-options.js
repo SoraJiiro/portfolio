@@ -199,3 +199,56 @@ export function setupFooterOptions() {
     syncTerminalToggleState();
   });
 }
+
+export function setupSocialsHoverModal() {
+  function matrixText(modal, text) {
+    const chars = "ABCDEFabcdef0123456789%!?#";
+    const randomChar = () => chars[Math.floor(Math.random() * chars.length)];
+    let revealed = 0;
+
+    const timer = setInterval(() => {
+      if (!modal.isConnected || revealed > text.length) {
+        clearInterval(timer);
+        return;
+      }
+
+      const scrambled = Array.from(text.slice(revealed), (char) =>
+        char === " " ? char : randomChar(),
+      ).join("");
+      modal.textContent = text.slice(0, revealed) + scrambled;
+      revealed += 1;
+    }, 52);
+  }
+
+  function createModal() {
+    const m = document.createElement("div");
+    m.className = "social-modal";
+    m.tabIndex = -1;
+    m.setAttribute("role", "tooltip");
+    m.setAttribute("aria-hidden", "true");
+    return m;
+  }
+
+  document
+    .querySelector("[data-socials-list]")
+    ?.addEventListener("mouseover", (event) => {
+      const link = event.target.closest(".footer-social-link");
+      if (link && !link.contains(event.relatedTarget)) {
+        let linkParent = link.parentElement;
+        let linkSource = link.getAttribute("aria-label");
+        if (!modal) var modal = createModal();
+        linkParent.appendChild(modal);
+        matrixText(modal, linkSource);
+      }
+    });
+
+  document
+    .querySelector("[data-socials-list]")
+    ?.addEventListener("mouseout", (event) => {
+      const link = event.target.closest(".footer-social-link");
+      if (link && !link.contains(event.relatedTarget)) {
+        let linkParent = link.parentElement;
+        linkParent.removeChild(linkParent.lastChild);
+      }
+    });
+}

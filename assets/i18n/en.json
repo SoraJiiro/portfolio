@@ -70,7 +70,7 @@
   "console.tab.quit": "quit",
   "console.tab.resize": "fullscreen/window",
   "console.tab.tab": "hide",
-  "console.credits": "Ubuntu 24.04 LTS x86_64\nLast login: today on pts/0\n[OK] Interactive console initialized.\n\nType 'help' to list commands.",
+  "console.credits": "SoraOS 1.35 LTS x86_64\nLast login: today on pts/0\n[OK] Interactive console initialized.\n\nType 'help' to list commands.",
   "console.help.desc": "Displays available commands.",
   "console.info.desc": "Displays help for a command. Usage: info [command]",
   "console.clear.desc": "Clears the output. Option: -h to also clear local history.",

@@ -203,22 +203,27 @@ html {
 }
 
 .cmd-caret {
-  width: 0.58rem;
+  display: inline-block;
+  width: 1ch;
   height: 1.1em;
+  vertical-align: text-bottom;
   background: var(--console-caret);
-  position: relative;
-  left: -0.5rem;
+  color: var(--bg);
   animation: console-caret-blink 1s steps(1, end) infinite;
 }
 
 .cmd-row:not(.is-focused) .cmd-caret {
   animation: none;
-  opacity: 0.35;
+  background: transparent;
+  color: inherit;
+  outline: 1px solid var(--console-caret);
+  outline-offset: -1px;
 }
 
 @keyframes console-caret-blink {
   50% {
-    opacity: 0;
+    background: transparent;
+    color: var(--console-command);
   }
 }
 

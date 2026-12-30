@@ -218,9 +218,15 @@ function updateLanguageToggleButtons() {
     : i18next.t("language.toggleText");
 
   for (const button of languageToggleButtons) {
-    button.textContent = buttonText;
-    button.setAttribute("aria-label", switchLabel);
-    button.setAttribute("title", switchLabel);
+    if (button.classList.contains("footer-action-btn")) {
+      button.textContent = "LANG : " + buttonText;
+      button.setAttribute("aria-label", switchLabel);
+      button.setAttribute("title", switchLabel);
+    } else {
+      button.textContent = buttonText;
+      button.setAttribute("aria-label", switchLabel);
+      button.setAttribute("title", switchLabel);
+    }
   }
 }
 

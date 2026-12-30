@@ -1,10 +1,10 @@
 ﻿const TERMINAL_SKIP_STORAGE_KEY = "terminalSkip";
 const HEADER_REVEAL_FALLBACK_MS = 2700;
-const FINALIZE_DELAY_MS = 400;
-const NEXT_LINE_DELAY_MS = 340;
-const TYPE_DELAY_BASE_MS = 21;
-const TYPE_DELAY_RANDOM_MS = 18;
-const DOT_DELAY_MULTIPLIER = 8;
+const FINALIZE_DELAY_MS = 260;
+const NEXT_LINE_DELAY_MS = 240;
+const TYPE_DELAY_BASE_MS = 17;
+const TYPE_DELAY_RANDOM_MS = 15;
+const DOT_DELAY_MULTIPLIER = 10;
 
 window.addEventListener("DOMContentLoaded", () => {
   const language = getSavedLanguage() || navigator.language.substring(0, 2);
@@ -224,7 +224,7 @@ function createTerminal(commandTime, terminalTitle) {
       <div class="terminal-title">${terminalTitle}</div>
     </div>
     <div id="terminal-content">
-      <div class="terminal-cmd terminal-line"><span style="color:var(--text);opacity:0.7;">${commandTime}</span> - Admin@KA:~$ node /home/usr1/projets/portfolio/app.js</div>
+      <div class="terminal-cmd terminal-line"><span style="color:var(--text);opacity:0.7;">${commandTime}</span> - Admin@KA:~$ cd /projects/portfolio && npm run-script public</div>
     </div>`;
   return terminal;
 }
@@ -246,7 +246,7 @@ function getSavedLanguage() {
 }
 
 function getTerminalCopy(language) {
-  if (language === "en") {
+  if (language !== "fr") {
     return {
       title: "Terminal - Portfolio",
       skipIntroTitle: "Skip intro (permanent)",
@@ -263,7 +263,7 @@ function getTerminalCopy(language) {
   return {
     title: "Terminal - Portfolio",
     skipIntroTitle: "Passer l'intro (permanent)",
-    skipIntroAria: "Passer l'introduction terminal de facon permanente",
+    skipIntroAria: "Passer l'introduction terminal de façon permanente",
     lines: [
       "- [BOOT] Initialisation ...",
       "- [LOAD] Chargement des infos ...",

@@ -1,6 +1,7 @@
 const MOBILE_NAV_BREAKPOINT = 800;
 const NAV_HIDE_SCROLL_THRESHOLD = 92;
 const NAV_HIDE_SCROLL_DELTA = 8;
+const LANGUAGE_SCROLL_SETTLE_MS = 300;
 
 export function setupAutoHideNavigation() {
   const navContainer = document.querySelector(".main-nav");
@@ -10,9 +11,15 @@ export function setupAutoHideNavigation() {
   }
 
   let lastScrollY = window.scrollY;
+  let ignoreScrollUntil = 0;
   const setNavigationVisible = (isVisible) => {
     navContainer.classList.toggle("nav-hidden", !isVisible);
   };
+
+  // changer les textes modifie la hauteur de page et décale scrollY sans scroll utilisateur
+  window.addEventListener("portfolio-language-change", () => {
+    ignoreScrollUntil = performance.now() + LANGUAGE_SCROLL_SETTLE_MS;
+  });
 
   window.addEventListener(
     "scroll",
@@ -22,6 +29,11 @@ export function setupAutoHideNavigation() {
 
       if (isMenuOpen || currentScrollY <= NAV_HIDE_SCROLL_THRESHOLD) {
         setNavigationVisible(true);
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      if (performance.now() < ignoreScrollUntil) {
         lastScrollY = currentScrollY;
         return;
       }

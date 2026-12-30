@@ -59,7 +59,7 @@ body.console-fullscreen-scroll-lock {
 }
 
 ::-webkit-scrollbar-track {
-  border-left: 2.5px solid var(--text);
+  border-left: 1px dashed var(--text);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -136,8 +136,9 @@ body {
   font-family: "Ubuntu Mono", monospace;
 }
 
+html:has(body.menu-open-scroll-lock),
 body.menu-open-scroll-lock {
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
 #particles-bg {
@@ -162,13 +163,14 @@ body.menu-open-scroll-lock {
 
 .main-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1100;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92vw;
+  z-index: 9999;
   background: var(--bg);
   box-shadow: 0 2px 12px var(--accent-shadow);
-  border-bottom: 2.5px solid var(--text);
+  border: 1.5px solid var(--text);
   transition:
     transform 0.32s ease,
     opacity 0.28s ease,
@@ -185,6 +187,7 @@ body.menu-open-scroll-lock {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   max-width: 1325px;
   margin: 0 auto;
   padding: 0.7em 2em;
@@ -1279,6 +1282,18 @@ body.theme-light .hobby-card::before {
   gap: 0.55rem;
 }
 
+.footer-links ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-links ul li div {
+  flex: 1;
+  letter-spacing: 0.5px;
+  font-style: italic;
+}
+
 .footer-nav a,
 .footer-links a,
 .footer-console-link {
@@ -1589,6 +1604,14 @@ body.theme-light .hobby-card::before {
 }
 
 @media (max-width: 980px) {
+  .main-nav .logo {
+    font-size: 1.1rem;
+  }
+
+  #main-menu {
+    gap: 8px;
+  }
+
   .projects-grid,
   .hobbies-grid,
   .contacts-grid {
@@ -1613,6 +1636,18 @@ body.theme-light .hobby-card::before {
     );
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    z-index: 9999;
+    transform: none;
+    border: none;
+    border-bottom: 2.5px solid var(--text);
   }
 
   .main-nav nav {
@@ -1696,7 +1731,8 @@ body.theme-light .hobby-card::before {
     font-family: "Do Hyeon", monospace;
     font-size: 1.02em;
     line-height: 1;
-    transform: translateY(-0.5px);
+    filter: saturate(2);
+    transform: translateY(2px);
   }
 
   .main-nav ul li a:hover,
@@ -1884,12 +1920,6 @@ body.theme-light .hobby-card::before {
 @media (max-width: 700px) {
   .console-window {
     min-width: 0;
-  }
-}
-
-@media (max-width: 980px) {
-  .main-nav .logo {
-    font-size: 1.1rem;
   }
 }
 
